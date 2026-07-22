@@ -1,0 +1,6 @@
+{
+  "name": "Nexus Studios",
+  "description": "The best Nexus Studios scripting site",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
