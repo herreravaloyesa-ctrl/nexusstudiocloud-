@@ -75,6 +75,8 @@ export default function App() {
   const [premiumPaymentMethod, setPremiumPaymentMethod] = useState("robux");
   const [standardPaymentMethod, setStandardPaymentMethod] = useState("robux");
   const [isEditingScript, setIsEditingScript] = useState(false);
+  const [showDiscordWarningModal, setShowDiscordWarningModal] = useState(false);
+  const [showUpdatesModal, setShowUpdatesModal] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
 
 
@@ -357,7 +359,7 @@ export default function App() {
     unlockLogoImage: "",
     unlockBgImage: "",
     homeBgImage: "",
-    homeTitle: "The Best Ninja Tycoon Freemium Script",
+    homeTitle: "The Best Freemium Script",
     homeSubtitle: "Experience unmatched performance and robust features designed to elevate your gameplay. Get started today and dominate the leaderboards.",
     homeRating: "4.8",
     homeReviews: "Actualizado",
@@ -1107,7 +1109,7 @@ export default function App() {
             <span className="hover:text-white cursor-pointer transition-colors hidden sm:block">Features</span>
             <span className="hover:text-white cursor-pointer transition-colors hidden sm:block">Solutions</span>
             <span className="hover:text-white cursor-pointer transition-colors hidden sm:block">Pricing</span>
-            <span className="hover:text-white cursor-pointer transition-colors hidden sm:block">Updates</span>
+            <span className="hover:text-white cursor-pointer transition-colors hidden sm:block" onClick={() => setShowUpdatesModal(true)}>Updates</span>
             {currentUser && (
               <button
                 onClick={() => setIsMenuOpen(true)}
@@ -1163,8 +1165,6 @@ export default function App() {
             {/* Title */}
             <h1 className="text-5xl font-black text-white md:text-[80px] leading-[1.1] tracking-tight max-w-3xl mt-6">
               The Best<br />
-              Ninja<br />
-              Tycoon<br />
               <span className="text-red-600 drop-shadow-[0_0_15px_rgba(220,38,38,0.5)]">
                 Freemium<br />
                 Script
@@ -1328,7 +1328,7 @@ export default function App() {
               Engineered for <span className="text-red-500">Dominance</span>
             </h2>
             <p className="text-gray-400 text-lg text-center max-w-2xl mb-12">
-              A comprehensive suite of tools built specifically for Ninja Tycoon to maximize your efficiency and gameplay.
+              A comprehensive suite of tools built specifically to maximize your efficiency and gameplay.
             </p>
             
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 w-full">
@@ -1618,7 +1618,7 @@ export default function App() {
              <span className="font-semibold text-gray-400">Nexus Studios</span>
           </div>
           <div className="flex items-center gap-6">
-             <a href="#" className="hover:text-white transition-colors">Discord</a>
+             <button onClick={() => setShowDiscordWarningModal(true)} className="hover:text-white transition-colors cursor-pointer bg-transparent border-none text-inherit text-base">Discord</button>
              <a href="#" className="hover:text-white transition-colors">Terms of Service</a>
              <a href="#" className="hover:text-white transition-colors">Privacy Policy</a>
           </div>
@@ -2105,6 +2105,95 @@ export default function App() {
           </div>
         </div>
       )}
+
+      {/* Discord Warning Modal */}
+      <AnimatePresence>
+        {showDiscordWarningModal && (
+          <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="w-full max-w-sm bg-[#111111] border border-white/10 rounded-2xl p-6 shadow-2xl relative"
+            >
+              <button
+                onClick={() => setShowDiscordWarningModal(false)}
+                className="absolute top-4 right-4 text-gray-400 hover:text-white transition-colors cursor-pointer"
+              >
+                <X className="w-5 h-5" />
+              </button>
+              <div className="flex items-center gap-3 mb-4 mt-1">
+                <div className="w-10 h-10 shrink-0 rounded-full border border-red-500/30 bg-red-950/20 flex items-center justify-center">
+                  <AlertTriangle className="w-5 h-5 text-red-500" />
+                </div>
+                <h2 className="text-xl font-bold text-white">Warning</h2>
+              </div>
+              <p className="text-gray-300 text-sm leading-relaxed mb-6">
+                Are you sure you want to continue? This will take you to the official Discord server
+              </p>
+              <div className="flex flex-col sm:flex-row items-center justify-end gap-3 w-full">
+                <button
+                  onClick={() => setShowDiscordWarningModal(false)}
+                  className="w-full sm:w-auto px-4 py-2.5 rounded-xl border border-white/10 text-white font-medium hover:bg-white/5 transition-colors text-sm text-center"
+                >
+                  Do not continue
+                </button>
+                <button
+                  onClick={() => {
+                    setShowDiscordWarningModal(false);
+                    window.open("https://discord.gg/V63C4Zk38", "_blank");
+                  }}
+                  className="w-full sm:w-auto px-6 py-2.5 bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold rounded-xl transition-colors shadow-[0_0_15px_rgba(88,101,242,0.3)] text-sm text-center"
+                >
+                  Continue
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
+
+      {/* Updates Modal */}
+      <AnimatePresence>
+        {showUpdatesModal && (
+          <div className="fixed inset-0 bg-black/80 backdrop-blur-sm z-50 flex items-center justify-center p-4">
+            <motion.div
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              exit={{ opacity: 0, scale: 0.95 }}
+              className="w-full max-w-sm bg-[#111111] border border-white/10 rounded-2xl p-6 shadow-2xl relative flex flex-col items-center text-center"
+            >
+              <div className="w-16 h-16 rounded-full bg-[#5865F2]/20 flex items-center justify-center mb-4">
+                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" fill="#5865F2" viewBox="0 0 127.14 96.36">
+                  <path d="M107.7,8.07A105.15,105.15,0,0,0,81.47,0a72.06,72.06,0,0,0-3.36,6.83A97.68,97.68,0,0,0,49,6.83,72.37,72.37,0,0,0,45.64,0,105.89,105.89,0,0,0,19.39,8.09C2.79,32.65-1.71,56.6.54,80.21h0A105.73,105.73,0,0,0,32.71,96.36,77.7,77.7,0,0,0,39.6,85.25a68.42,68.42,0,0,1-10.85-5.18c.91-.66,1.8-1.34,2.66-2a75.57,75.57,0,0,0,64.32,0c.87.71,1.76,1.39,2.66,2a68.68,68.68,0,0,1-10.87,5.19,77,77,0,0,0,6.89,11.1A105.25,105.25,0,0,0,126.6,80.22h0C129.24,52.84,122.09,29.11,107.7,8.07ZM42.45,65.69C36.18,65.69,31,60,31,53s5-12.74,11.43-12.74S54,46,53.89,53,48.84,65.69,42.45,65.69Zm42.24,0C78.41,65.69,73.31,60,73.31,53s5-12.74,11.43-12.74S96.3,46,96.19,53,91.08,65.69,84.69,65.69Z"/>
+                </svg>
+              </div>
+              <h2 className="text-xl font-bold text-white mb-2">Updates</h2>
+              <p className="text-gray-300 text-sm leading-relaxed mb-6">
+                All the latest updates on the official Discord server<br/><br/>
+                Do you want to go to the Discord server?
+              </p>
+              <div className="flex flex-col gap-3 w-full">
+                <button
+                  onClick={() => {
+                    setShowUpdatesModal(false);
+                    window.open("https://discord.gg/V63C4Zk38", "_blank");
+                  }}
+                  className="w-full px-6 py-3 bg-[#5865F2] hover:bg-[#4752C4] text-white font-bold rounded-xl transition-colors shadow-[0_0_15px_rgba(88,101,242,0.3)] text-sm"
+                >
+                  Yes, take me there
+                </button>
+                <button
+                  onClick={() => setShowUpdatesModal(false)}
+                  className="w-full px-6 py-3 rounded-xl border border-white/10 text-white font-medium hover:bg-white/5 transition-colors text-sm"
+                >
+                  No, thanks!
+                </button>
+              </div>
+            </motion.div>
+          </div>
+        )}
+      </AnimatePresence>
 
     </div>
   );
